@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học viện Thiết kế Vi mạch Số &amp; Verilog — Giáo trình Kỹ sư IC Front-End</title>
+  <meta name="description" content="Lịch học 32 buổi (35-60 phút/buổi) thiết kế vi mạch số (Digital IC Design), Verilog HDL chuẩn ASIC/FPGA, có bài mẫu và phòng chấm code tự động." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Mở danh sách 32 buổi học" title="Danh sách buổi học">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect x="6" y="6" width="20" height="20" rx="3" stroke="currentColor" stroke-width="2" />
+            <rect x="11" y="11" width="10" height="10" rx="1.5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.5" />
+            <line x1="11" y1="2" x2="11" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="21" y1="2" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="11" y1="26" x2="11" y2="30" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="16" y1="26" x2="16" y2="30" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="21" y1="26" x2="21" y2="30" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="2" y1="11" x2="6" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="2" y1="16" x2="6" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="2" y1="21" x2="6" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="26" y1="11" x2="30" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="26" y1="16" x2="30" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <line x1="26" y1="21" x2="30" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Học viện Thiết kế Vi mạch Số &amp; Verilog</div>
+          <div class="brand-sub">Giáo trình Kỹ sư IC Front-End &bull; Biên soạn &amp; Việt hóa chuẩn công nghiệp</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button class="nav-tab active" data-tab="curriculum">Lịch học 32 Buổi (30–60p)</button>
+        <button class="nav-tab" data-tab="labs">Phòng Lab Tương tác</button>
+        <button class="nav-tab" data-tab="resources">Tài liệu &amp; Từ điển IC</button>
+        <button class="nav-tab" data-tab="career">Nghề nghiệp &amp; Phỏng vấn</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="open-tracker-btn" class="progress-pill" type="button" title="Mở Bảng Theo dõi Tổng quan 32 Buổi">
+          <span class="progress-label">📊 Tiến độ:</span>
+          <span id="header-progress-text" class="progress-value">0/32</span>
+          <div class="progress-bar-mini">
+            <div id="header-progress-fill" class="progress-bar-fill" style="width: 0%"></div>
+          </div>
+        </button>
+        <button id="theme-toggle" class="icon-btn" aria-label="Chuyển đổi giao diện Sáng / Tối" title="Đổi giao diện Sáng / Tối">
+          <span id="theme-icon-dark" class="theme-icon" aria-hidden="true">☀️</span>
+          <span id="theme-icon-light" class="theme-icon hidden" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+  <main class="app-main">
+    <!-- TAB 1: GIÁO TRÌNH 16 BUỔI -->
+    <section id="tab-curriculum" class="tab-panel active">
+      <div class="curriculum-layout">
+        <aside id="curriculum-sidebar" class="sidebar" aria-label="Danh mục 32 buổi học">
+          <div class="sidebar-header">
+            <div class="sidebar-title-row">
+              <h2>Lịch 32 Buổi &bull; 35–60p/ngày</h2>
+              <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Đóng danh sách">✕</button>
+            </div>
+            <div class="search-box">
+              <input id="lesson-search" type="search" placeholder="Tìm bài học (FSM, CDC, FIFO, STA...)" autocomplete="off" />
+            </div>
+            <div class="phase-filters" id="phase-filters">
+              <button class="filter-pill active" data-phase="all">Tất cả</button>
+              <button class="filter-pill" data-phase="1">Chặng 1</button>
+              <button class="filter-pill" data-phase="2">Chặng 2</button>
+              <button class="filter-pill" data-phase="3">Chặng 3</button>
+              <button class="filter-pill" data-phase="4">Chặng 4</button>
+            </div>
+            <div class="status-filters" id="status-filters">
+              <button class="filter-pill active" data-status="all">Mọi trạng thái</button>
+              <button class="filter-pill" data-status="todo">Chưa học</button>
+              <button class="filter-pill" data-status="done">Đã xong</button>
+            </div>
+          </div>
+          <div id="lesson-list" class="lesson-list"></div>
+        </aside>
+
+        <article id="lesson-content" class="lesson-content" aria-live="polite">
+          <!-- Nội dung bài học sẽ được render bởi js/app.js -->
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 2: PHÒNG LAB TƯƠNG TÁC -->
+    <section id="tab-labs" class="tab-panel">
+      <div class="container-wide" id="labs-container"></div>
+    </section>
+
+    <!-- TAB 3: TÀI LIỆU & TỪ ĐIỂN IC -->
+    <section id="tab-resources" class="tab-panel">
+      <div class="container-wide" id="resources-container"></div>
+    </section>
+
+    <!-- TAB 4: NGHỀ NGHIỆP & PHỎNG VẤN -->
+    <section id="tab-career" class="tab-panel">
+      <div class="container-wide" id="career-container"></div>
+    </section>
+  </main>
+
+  <div id="tracker-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tracker-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="tracker-modal-title">📊 Bảng Theo dõi &amp; Xem lại 32 Buổi học</h2>
+        <button id="close-tracker-btn" class="icon-btn" type="button" aria-label="Đóng bảng theo dõi">✕</button>
+      </div>
+      <div id="tracker-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Học viện Thiết kế Vi mạch Số &amp; Verilog</strong> &mdash; Giáo trình được biên soạn theo chuẩn đào tạo Kỹ sư IC Front-End (UC Berkeley EECS 151, MIT 6.111, Harris &amp; Harris, Clifford Cummings SNUG, IEEE 1364-2005).
+      </div>
+      <div class="footer-meta">
+        Lưu tiến độ tự động trên trình duyệt (<code>localStorage</code>) &bull; Hoạt động 100% offline qua <code>file:///</code> hoặc máy chủ HTTP.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Khởi tạo namespace trước khi nạp dữ liệu & module (tương thích file:///) -->
+  <script>
+    window.ICAcademy = window.ICAcademy || {
+      lessons: [],
+      resources: {}
+    };
+  </script>
+  <script src="data/curriculum-p1.js"></script>
+  <script src="data/curriculum-p2.js"></script>
+  <script src="data/curriculum-p3.js"></script>
+  <script src="data/curriculum-p4.js"></script>
+  <script src="data/resources.js"></script>
+  <script src="js/highlighter.js"></script>
+  <script src="js/diagrams.js"></script>
+  <script src="js/checker.js"></script>
+  <script src="js/labs.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
